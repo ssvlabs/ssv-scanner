@@ -3,7 +3,6 @@ export const ContractVersion = {
   HOODI: 'prod:v4.hoodi',
   HOODI_STAGE: 'stage:v4.hoodi',
   LOCAL_TESTNET: 'local:v4.testnet',
-  FUSAKA_STAGE: 'stage:v4.fusaka',
 } as const;
 
 const getContractSettings = (networkAndEnv: string) => {
@@ -11,7 +10,7 @@ const getContractSettings = (networkAndEnv: string) => {
 
   let jsonCoreData;
   try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- ABI file is chosen at runtime by network
     jsonCoreData = require(`../shared/abi/${contractEnv}.${contractNetwork}.abi.json`);
   } catch (err) {
     console.error(`Failed to load JSON data from ${contractEnv}.${contractNetwork}.abi.json`, err);
