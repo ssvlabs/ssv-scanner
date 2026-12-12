@@ -1,9 +1,12 @@
 {
     "name": "ssv-scanner",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "description": "Tool for retrieving events data (cluster snapshots and owner nonce) from the SSV network contract.",
     "author": "SSV.Network",
-    "repository": "https://github.com/bloxapp/ssv-scanner",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ssvlabs/ssv-scanner.git"
+    },
     "license": "MIT",
     "keywords": [
         "ssv",
@@ -23,7 +26,7 @@
     "scripts": {
         "dev:cli": "ts-node src/cli.ts",
         "cli": "node ./dist/tsc/src/cli.js",
-        "lint": "eslint src/ --ext .js,.jsx,.ts,.tsx",
+        "lint": "eslint src/",
         "clean": "rm -rf dist build package",
         "ts-node": "ts-node",
         "copy-json": "cpy './src/shared/abi/*.json' './dist/tsc/src/shared/abi/'",
@@ -33,23 +36,26 @@
         "pre-commit": "yarn test && yarn lint && yarn build-all"
     },
     "devDependencies": {
+        "@eslint/js": "^10.0.1",
         "@types/argparse": "^2.0.10",
         "@types/cli-progress": "^3.11.0",
         "@types/node": "^15.14.9",
         "cpy-cli": "^5.0.0",
         "esbuild": "^0.14.38",
         "esbuild-node-externals": "^1.4.1",
-        "eslint": "^7.32.0",
+        "eslint": "^10.17.0",
         "ts-node": "^10.9.1",
-        "typescript": "^4.6.4"
+        "typescript": "^4.6.4",
+        "typescript-eslint": "^8.75.0",
+        "yarn": "^1.22.22"
     },
     "dependencies": {
         "@types/figlet": "^1.5.4",
         "argparse": "^2.0.1",
         "cli-progress": "^3.11.2",
-        "ethers": "^6.13.2",
-        "figlet": "^1.5.2",
-        "yarn": "^1.22.22"
+        "ethers": "^6.17.0",
+        "figlet": "^1.13.0",
+        "tslib": "^2.7.0"
     },
     "licenses": [
         {

@@ -1,0 +1,51 @@
+# What npm publishes from this package:
+#   dist/                compiled library, type declarations, CLI and the runtime ABI JSONs
+#   src/**/*.ts          TypeScript sources the dist/**/*.map source maps point to
+#   README.md, LICENSE, package.json (npm always includes these)
+#
+# This file replaces .gitignore for npm: when .npmignore exists, npm stops
+# reading .gitignore, so every local or generated path must be listed here too.
+# Check the result with `npm pack --dry-run` before publishing.
+
+# Contributor and AI tooling
+/CLAUDE.md
+/AGENTS.md
+/.claude/
+/.github/
+/.editorconfig
+/.eslintrc*
+/eslint.config.*
+/.vscode/
+/.idea/
+
+# Build configuration and lockfiles
+/tsconfig*.json
+/typedoc.json
+/esbuild.js
+/yarn.lock
+/package-lock.json
+
+# Examples, tests and coverage
+/examples/
+*.test.ts
+*.spec.ts
+/coverage/
+
+# Duplicate of dist/tsc/src/shared/abi/, the copy the library loads at runtime
+/src/shared/abi/
+
+# Local and generated files (mirrors .gitignore)
+/data/
+/src/data/
+# Default output of `ssv-keys operator` when run from this checkout
+/dist/tsc/src/data/
+/build/
+/lib/
+/bin/
+/package/
+*.tgz
+*.log
+.env
+.env.*
+.DS_Store
+node_modules/

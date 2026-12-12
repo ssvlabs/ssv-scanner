@@ -59,7 +59,6 @@ ContractVersion = {
   HOODI:         'prod:v4.hoodi',
   HOODI_STAGE:   'stage:v4.hoodi',
   LOCAL_TESTNET: 'local:v4.testnet',
-  FUSAKA_STAGE:  'stage:v4.fusaka',
 }
 ```
 
@@ -112,7 +111,6 @@ src/
         ├── prod.v4.mainnet.abi.json
         ├── prod.v4.hoodi.abi.json
         ├── stage.v4.hoodi.abi.json
-        ├── stage.v4.fusaka.abi.json
         └── local.v4.testnet.abi.json
 examples/                       # Integration examples (JS + TS)
 dist/                           # Build output (gitignored)
