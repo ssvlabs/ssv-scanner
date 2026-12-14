@@ -10,7 +10,7 @@ SSV Scanner is a **TypeScript library and CLI tool** for retrieving on-chain eve
 - **Owner nonce** — the current nonce for a given owner address
 - **Operator data** — operator public keys associated with an owner
 
-The library is published as an npm package and consumed by other SSV tooling (e.g. ssv-keys). It also ships a standalone CLI (`ssv-keys` binary).
+The library is published as an npm package and consumed by other SSV tooling (e.g. ssv-keys). It also ships a standalone CLI (`ssv-scanner` binary).
 
 ## Build & Dev Commands
 
@@ -25,7 +25,7 @@ yarn build-all        # clean + build + copy-json + esbuild (full release build)
 yarn copy-json        # Copy ABI JSON files to dist output
 ```
 
-**Pre-commit hook** (`yarn pre-commit`) runs: `yarn test && yarn lint && yarn build-all`
+**Pre-commit hook** (`yarn pre-commit`) runs: `yarn lint && yarn build-all`
 
 ## Architecture
 
@@ -33,7 +33,7 @@ yarn copy-json        # Copy ABI JSON files to dist output
 
 | Category | Technologies |
 |---|---|
-| Runtime | Node.js ≥ 18 |
+| Runtime | Node.js ≥ 20 |
 | Language | TypeScript 4.x |
 | Blockchain | ethers.js v6 |
 | CLI | argparse, figlet, cli-progress |

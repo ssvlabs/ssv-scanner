@@ -45,12 +45,16 @@ export class NonceScanner extends BaseScanner {
     isCli && this.progressBar.start(Number(latestBlockNumber), 0);
     const filter = contract.filters.ValidatorAdded(this.params.ownerAddress);
 
-    for (let startBlock = genesisBlock; startBlock <= latestBlockNumber; startBlock += blockStep) {
+    // Advance only after a successful query: a failed range is retried with a smaller step,
+    // never skipped, so the count can't come out too low.
+    let startBlock = genesisBlock;
+    while (startBlock <= latestBlockNumber) {
+      const endBlock = Math.min(startBlock + blockStep - 1, latestBlockNumber);
       try {
-        const endBlock = Math.min(startBlock + blockStep - 1, latestBlockNumber);
         const logs = await contract.queryFilter(filter, startBlock, endBlock);
 
         totalEventCount += logs.length;
+        startBlock = endBlock + 1;
         isCli && this.progressBar.update(endBlock);
       } catch (error: any) {
         if (blockStep === this.MONTH) {

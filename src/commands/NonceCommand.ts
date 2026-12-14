@@ -33,6 +33,7 @@ export class NonceCommand extends Command {
       console.log('Next Nonce:', result);
     } catch (e: any) {
       console.error('\x1b[31m', e.message);
+      process.exitCode = 1;
     }
   }
 }

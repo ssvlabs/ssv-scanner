@@ -39,6 +39,7 @@ export class OperatorCommand extends Command {
         console.log(`\nOperator data has been saved to:\n ${result}`);
     } catch (e: any) {
         console.error('\x1b[31m', e.message);
+        process.exitCode = 1;
     }
   }
 }

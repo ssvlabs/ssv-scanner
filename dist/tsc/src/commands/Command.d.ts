@@ -3,7 +3,6 @@ export declare abstract class Command {
     name: string;
     protected description: string;
     protected parser: ArgumentParser;
-    protected env: string;
     protected constructor(name: string, description: string);
     abstract setArguments(parser: ArgumentParser): void;
     /**

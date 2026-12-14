@@ -6,7 +6,12 @@ export const ContractVersion = {
 } as const;
 
 const getContractSettings = (networkAndEnv: string) => {
-  const [contractEnv, contractNetwork] = ContractVersion[networkAndEnv.toUpperCase() as keyof typeof ContractVersion].split(':');
+  const contractVersion = ContractVersion[String(networkAndEnv).toUpperCase() as keyof typeof ContractVersion];
+  if (!contractVersion) {
+    const supported = Object.keys(ContractVersion).map((key) => key.toLowerCase()).join(', ');
+    throw new Error(`Unknown network: ${networkAndEnv}. Supported networks: ${supported}`);
+  }
+  const [contractEnv, contractNetwork] = contractVersion.split(':');
 
   let jsonCoreData;
   try {

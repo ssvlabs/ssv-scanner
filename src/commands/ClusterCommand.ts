@@ -51,6 +51,7 @@ export class ClusterCommand extends Command {
       }, (_, v) => typeof v === 'bigint' ? v.toString() : v, '  '));
     } catch (e: any) {
       console.error('\x1b[31m', e.message);
+      process.exitCode = 1;
     }
   }
 }

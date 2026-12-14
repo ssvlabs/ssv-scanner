@@ -22,9 +22,12 @@ export class ClusterScanner extends BaseScanner {
       console.log('\nScanning blockchain...');
       this.progressBar = new cliProgress.SingleBar({}, cliProgress.Presets.shades_classic);
     }
-    const data: IData = await this._getClusterSnapshot(operatorIds, isCli);
-    isCli && this.progressBar.stop();
-    return data;
+    try {
+      return await this._getClusterSnapshot(operatorIds, isCli);
+    } finally {
+      // Stop the bar on errors too: a running bar keeps the process alive in a terminal
+      isCli && this.progressBar.stop();
+    }
   }
 
   private async _getClusterSnapshot(operatorIds: number[], isCli?: boolean): Promise<IData> {
@@ -64,7 +67,7 @@ export class ClusterScanner extends BaseScanner {
 
     const operatorIdsAsString = JSON.stringify(operatorIds);
     let prevProgressBarState = genesisBlock;
-    for (let startBlock = latestBlockNumber; startBlock > genesisBlock && !clusterSnapshot; startBlock -= step) {
+    for (let startBlock = latestBlockNumber; startBlock >= genesisBlock && !clusterSnapshot; startBlock -= step) {
       const endBlock = Math.max(startBlock - step + 1, genesisBlock)
       try {
         const filter = {

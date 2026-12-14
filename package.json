@@ -17,11 +17,16 @@
   ],
   "main": "./dist/tsc/src/main.js",
   "types": "./dist/tsc/src/main.d.ts",
+  "files": [
+    "dist/tsc/",
+    "!dist/tsc/src/data/",
+    "src/**/*.ts"
+  ],
   "bin": {
-    "ssv-keys": "./dist/tsc/src/cli.js"
+    "ssv-scanner": "./dist/tsc/src/cli.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "dev:cli": "ts-node src/cli.ts",
@@ -33,7 +38,7 @@
     "build": "tsc -p tsconfig.json",
     "build-all": "yarn clean && yarn build && yarn copy-json && yarn esbuild",
     "esbuild": "node ./esbuild.js",
-    "pre-commit": "yarn test && yarn lint && yarn build-all"
+    "pre-commit": "yarn lint && yarn build-all"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

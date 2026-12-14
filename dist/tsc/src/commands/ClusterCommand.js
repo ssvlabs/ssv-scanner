@@ -52,6 +52,7 @@ class ClusterCommand extends Command_1.Command {
         }
         catch (e) {
             console.error('\x1b[31m', e.message);
+            process.exitCode = 1;
         }
     }
 }
