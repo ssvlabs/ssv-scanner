@@ -49,11 +49,15 @@ export class OperatorScanner extends BaseScanner {
     const filter = contract.filters.OperatorAdded();
     let logs: any[] = [];
 
-    for (let startBlock = genesisBlock; startBlock <= latestBlockNumber; startBlock += blockStep) {
+    // Advance only after a successful query: a failed range is retried with a smaller step,
+    // never skipped, so no operator goes missing.
+    let startBlock = genesisBlock;
+    while (startBlock <= latestBlockNumber) {
+      const endBlock = Math.min(startBlock + blockStep - 1, latestBlockNumber);
       try {
-        const endBlock = Math.min(startBlock + blockStep - 1, latestBlockNumber);
         const newLogs = await contract.queryFilter(filter, startBlock, endBlock);
         logs = [...logs, ...newLogs];
+        startBlock = endBlock + 1;
         isCli && this.progressBar.update(endBlock);
       } catch (error: any) {
         if (blockStep === this.MONTH) {
@@ -101,9 +105,9 @@ export class OperatorScanner extends BaseScanner {
         result = decodedLog[2];
       }
 
-        // Add new entry with correct index
+        // Take the ID from the event rather than assuming IDs are sequential from 1
         entries[index] = {
-          id: index + 1,
+          id: Number(parsedLog.args.operatorId),
           pubkey: result
         };
       }

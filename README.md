@@ -21,11 +21,13 @@ This repository contains The ssv scanner library and CLI.
 It is used to retrieve events data from the SSV [network contract](https://docs.ssv.network/developers/smart-contracts/ssvnetwork).
 The tool is used for retrieving the latest cluster snapshot or owner nonce from the blockchain, which are required as inputs for SSV tooling and smart contract transactions.
 
+> **Upgrading to 1.2.0:** `hoodi` and `hoodi_stage` now point at the new SSV Network contracts. The new registries started empty, so owner nonces restart at 0 and cluster snapshots from the old contracts no longer apply. The `fusaka_stage` network has been removed. The CLI binary is now `ssv-scanner` (it was `ssv-keys`, which clashed with the ssv-keys package). Node.js 20 or later is required.
+
 ## Running from the CLI
 
 ### Installation
 
-This installation requires NodeJS on your machine.
+This installation requires NodeJS 20 or later on your machine.
 You can download it [here](https://nodejs.org/en/download/).
 
 Once you have installed NodeJS, follow these instructions to prepare the project:
@@ -54,7 +56,7 @@ yarn cli --help
 **Input parameters:**
 
 - node-url (n) = The ETH1 node url
-- network (nw) = The network (mainnet, hoodi)
+- network (nw) = The network (mainnet, hoodi, hoodi_stage, local_testnet)
 - owner-address (oa) = Cluster owner address
 - operator-ids (oids) = Comma separated operator ids list
 
@@ -70,7 +72,7 @@ yarn cli cluster -n .... -nw mainnet -oa ..... -oids 1,2,3,4
 **Input parameters:**
 
 - node-url (n) = The ETH1 node url
-- network (nw) = The network (mainnet, hoodi)
+- network (nw) = The network (mainnet, hoodi, hoodi_stage, local_testnet)
 - owner-address (oa) = Cluster owner address
 
 

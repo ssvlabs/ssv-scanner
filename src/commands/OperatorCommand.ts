@@ -10,7 +10,7 @@ export class OperatorCommand extends Command {
   setArguments(parser: ArgumentParser): void {
     parser.add_argument('-nw', '--network', {
       help: 'The network',
-      choices: ['mainnet', 'hoodi', 'hoodi_stage', 'local_testnet', 'fusaka'],
+      choices: ['mainnet', 'hoodi', 'hoodi_stage', 'local_testnet'],
       required: true,
       dest: 'network',
     });
@@ -39,6 +39,7 @@ export class OperatorCommand extends Command {
         console.log(`\nOperator data has been saved to:\n ${result}`);
     } catch (e: any) {
         console.error('\x1b[31m', e.message);
+        process.exitCode = 1;
     }
   }
 }
