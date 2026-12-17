@@ -1,0 +1,71 @@
+name: Build and pack
+description: Install, lint, build and pack the scanner. CI and the release workflow share it, so a release is built the same way a pull request is checked.
+
+inputs:
+  expect-version:
+    description: Version the packed tarball must carry. Empty skips the check.
+    default: ''
+
+outputs:
+  tarball:
+    description: Absolute path of the packed tarball
+    value: ${{ steps.pack.outputs.tarball }}
+  sha256:
+    description: SHA-256 of the packed tarball
+    value: ${{ steps.pack.outputs.sha256 }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+      with:
+        node-version-file: .node-version
+        package-manager-cache: false
+
+    # Corepack installs the yarn version pinned, with its hash, in package.json.
+    - name: Enable Corepack
+      shell: bash
+      run: corepack enable
+
+    # --ignore-scripts: no dependency gets to run code during install.
+    - name: Install dependencies
+      shell: bash
+      env:
+        COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+      run: yarn install --frozen-lockfile --ignore-scripts
+
+    - name: Lint
+      shell: bash
+      run: yarn lint
+
+    - name: Test the release scripts
+      shell: bash
+      run: yarn test
+
+    # Builds from source into a clean dist, so the committed dist is never what gets published.
+    - name: Build
+      shell: bash
+      run: yarn build-all
+
+    - name: Smoke test the CLI
+      shell: bash
+      run: node dist/tsc/src/cli.js --help > /dev/null
+
+    - name: Pack and verify the tarball
+      id: pack
+      shell: bash
+      env:
+        EXPECT_VERSION: ${{ inputs.expect-version }}
+      run: |
+        dest="$RUNNER_TEMP/npm-pack"
+        rm -rf "$dest" && mkdir -p "$dest"
+        npm pack --ignore-scripts --pack-destination "$dest" >/dev/null
+        tarball="$(find "$dest" -maxdepth 1 -name '*.tgz' -print -quit)"
+        if [ -n "$EXPECT_VERSION" ]; then
+          node scripts/verify-pack.mjs "$tarball" --expect-version "$EXPECT_VERSION"
+        else
+          node scripts/verify-pack.mjs "$tarball"
+        fi
+        echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
+        echo "sha256=$(sha256sum "$tarball" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
