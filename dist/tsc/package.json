@@ -46,7 +46,7 @@
         "@eslint/js": "^10.0.1",
         "@types/argparse": "^2.0.10",
         "@types/cli-progress": "^3.11.0",
-        "@types/node": "^15.14.9",
+        "@types/node": "^26.0.0",
         "cpy-cli": "^5.0.0",
         "esbuild": "^0.14.38",
         "esbuild-node-externals": "^1.4.1",
