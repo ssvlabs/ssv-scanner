@@ -38,7 +38,9 @@
     "build": "tsc -p tsconfig.json",
     "build-all": "yarn clean && yarn build && yarn copy-json && yarn esbuild",
     "esbuild": "node ./esbuild.js",
-    "pre-commit": "yarn lint && yarn build-all"
+    "pre-commit": "yarn lint && yarn build-all",
+    "test": "node --test scripts/dist-tag.test.mjs",
+    "verify-pack": "node scripts/verify-pack.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -66,5 +68,6 @@
     {
       "MIT": "SEE LICENSE IN LICENCE FILE"
     }
-  ]
+  ],
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }
