@@ -1,6 +1,6 @@
 {
     "name": "ssv-scanner",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "description": "Tool for retrieving events data (cluster snapshots and owner nonce) from the SSV network contract.",
     "author": "SSV.Network",
     "repository": {
