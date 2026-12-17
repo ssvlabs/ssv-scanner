@@ -7,6 +7,10 @@
         "type": "git",
         "url": "git+https://github.com/ssvlabs/ssv-scanner.git"
     },
+    "homepage": "https://github.com/ssvlabs/ssv-scanner#readme",
+    "bugs": {
+        "url": "https://github.com/ssvlabs/ssv-scanner/issues"
+    },
     "license": "MIT",
     "keywords": [
         "ssv",
